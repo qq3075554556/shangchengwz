@@ -475,12 +475,12 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 测试网站图标悬浮窗 */}
+      {/* 测试网站悬浮窗 */}
       <div className="fixed right-4 top-1/2 z-50 flex -translate-y-1/2 flex-col items-end gap-3">
         {testSiteOpen && (
           <div className="w-48 rounded-xl border border-border bg-card p-2 shadow-2xl">
             <div className="px-2 pb-2 text-xs font-semibold text-muted-foreground">
-              测试网站图标
+              测试网站
             </div>
             <Button asChild variant="ghost" className="w-full justify-start gap-2">
               <a href="https://cs.gdsgzs.dpdns.org/" target="_blank" rel="noopener noreferrer">
@@ -498,14 +498,14 @@ const Home = () => {
         )}
         <button
           type="button"
-          title="测试网站图标"
-          aria-label="测试网站图标"
+          title="测试网站"
+          aria-label="测试网站"
           aria-expanded={testSiteOpen}
           onClick={() => setTestSiteOpen(open => !open)}
           className="flex items-center gap-2 rounded-full bg-gradient-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:scale-105"
         >
           {testSiteOpen ? <X className="h-4 w-4" /> : <Globe className="h-4 w-4" />}
-          <span>测试网站图标</span>
+          <span>测试网站</span>
         </button>
       </div>
     </div>;
