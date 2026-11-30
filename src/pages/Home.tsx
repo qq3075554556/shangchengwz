@@ -1,4 +1,5 @@
-import { Code, Palette, Tag, Server, CreditCard, Upload, Check, CheckCircle2, Sparkles, Target, Users, Clock, DollarSign, Heart, Trophy, FileText, Rocket, Smartphone, Globe, Shield } from 'lucide-react';
+import { useState } from 'react';
+import { Code, Palette, Tag, Server, CreditCard, Upload, Check, CheckCircle2, Sparkles, Target, Users, Clock, DollarSign, Heart, Trophy, FileText, Rocket, Smartphone, Globe, Shield, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ServiceCard } from '@/components/ServiceCard';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -11,6 +12,7 @@ const Home = () => {
     t,
     language
   } = useLanguage();
+  const [testSiteOpen, setTestSiteOpen] = useState(false);
   const services = [{
     title: t('sourceTitle'),
     description: t('sourceDesc'),
@@ -472,6 +474,40 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* 测试网站图标悬浮窗 */}
+      <div className="fixed right-4 top-1/2 z-50 flex -translate-y-1/2 flex-col items-end gap-3">
+        {testSiteOpen && (
+          <div className="w-48 rounded-xl border border-border bg-card p-2 shadow-2xl">
+            <div className="px-2 pb-2 text-xs font-semibold text-muted-foreground">
+              测试网站图标
+            </div>
+            <Button asChild variant="ghost" className="w-full justify-start gap-2">
+              <a href="https://cs.gdsgzs.dpdns.org/" target="_blank" rel="noopener noreferrer">
+                <Globe className="h-4 w-4" />
+                用户前台
+              </a>
+            </Button>
+            <Button asChild variant="ghost" className="w-full justify-start gap-2">
+              <a href="https://cs.gdsgzs.dpdns.org/6370086c" target="_blank" rel="noopener noreferrer">
+                <Shield className="h-4 w-4" />
+                管理后台
+              </a>
+            </Button>
+          </div>
+        )}
+        <button
+          type="button"
+          title="测试网站图标"
+          aria-label="测试网站图标"
+          aria-expanded={testSiteOpen}
+          onClick={() => setTestSiteOpen(open => !open)}
+          className="flex items-center gap-2 rounded-full bg-gradient-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:scale-105"
+        >
+          {testSiteOpen ? <X className="h-4 w-4" /> : <Globe className="h-4 w-4" />}
+          <span>测试网站图标</span>
+        </button>
+      </div>
     </div>;
 };
 export default Home;
